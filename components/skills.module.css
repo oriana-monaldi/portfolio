@@ -1,0 +1,115 @@
+.carousel,
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.grid .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 50%), 1fr));
+  row-gap: 2rem;
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grid,
+  .carousel {
+    animation: appear 320ms ease-out;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.track li {
+  width: clamp(9rem, 14vw, 11rem);
+}
+
+.row {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll linear infinite;
+}
+
+.row:first-child .track {
+  animation-direction: reverse;
+}
+
+.track ul {
+  display: flex;
+}
+
+.list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  text-align: center;
+}
+
+.list :is(img, svg) {
+  width: clamp(2.5rem, 5vw, 3rem);
+  height: clamp(2.5rem, 5vw, 3rem);
+  object-fit: contain;
+}
+
+.track :is(img, svg) {
+  filter: grayscale(1);
+  transition: filter 350ms ease;
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (hover: hover) {
+  .row:hover .track {
+    animation-play-state: paused;
+  }
+
+  .track li:hover :is(img, svg) {
+    filter: grayscale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+    width: 100%;
+  }
+
+  .track ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2rem;
+    width: 100%;
+  }
+
+  .track ul[aria-hidden="true"] {
+    display: none;
+  }
+
+  .track li {
+    max-width: 50%;
+  }
+
+  .list :is(img, svg) {
+    transition: none;
+  }
+}

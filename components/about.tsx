@@ -8,43 +8,53 @@ export function About() {
 
         <div className="space-y-6 text-muted-foreground leading-relaxed text-justify">
           <p className="text-lg">
-            Soy estudiante avanzada de Ingeniería en Sistemas de Información en
-            la UTN Facultad Regional La Plata. Actualmente me encuentro en la
-            etapa final de la carrera, con los últimos dos exámenes finales
-            pendientes, y recientemente finalicé mi Proyecto Final.
+            Soy Ingeniera en Sistemas de Información, graduada de la Universidad
+            Tecnológica Nacional (UTN), Facultad Regional La Plata, con
+            experiencia en análisis funcional, bases de datos, desarrollo de
+            software y soluciones tecnológicas orientadas a las necesidades del
+            negocio.
           </p>
 
           <p className="text-lg">
-            Actualmente me desempeño como Analista Funcional de Sistemas en el
-            área de Productos y Procesos, donde participo en el relevamiento y
-            análisis de requerimientos, la comunicación con clientes y equipos
-            de desarrollo, la elaboración de historias de usuario y la
-            definición de soluciones funcionales. También colaboro en la
-            validación de propuestas y el diseño de interfaces, asegurando que
-            las necesidades del cliente se traduzcan en soluciones claras,
-            eficientes y alineadas con los objetivos del negocio.
+            Actualmente me desempeño como profesional para una empresa de
+            Estados Unidos, participando en proyectos de desarrollo de software,
+            desarrollo web y marketing digital, con un enfoque en la creación de
+            soluciones digitales eficientes, innovadoras y adaptadas a las
+            necesidades de cada cliente.
+          </p>
+
+          <p className="text-lg">
+            Mi experiencia profesional incluye haber trabajado como Analista
+            Funcional de Sistemas en el área de Productos y Procesos, donde
+            participé en el relevamiento y análisis de requerimientos, la
+            comunicación con clientes y equipos de desarrollo, la elaboración de
+            historias de usuario, la definición de soluciones funcionales y el
+            diseño y validación de interfaces.
+          </p>
+
+          <p className="text-lg">
+            Asimismo, realicé una pasantía en el área de Bases de Datos,
+            experiencia que me permitió fortalecer mis conocimientos técnicos y
+            ampliar mi comprensión sobre la gestión y organización de la
+            información.
           </p>
 
           <p className="text-lg">
             Cuento con conocimientos en desarrollo frontend, backend, bases de
-            datos y aplicaciones móviles, lo que me brinda una visión integral
-            del desarrollo de software y facilita el trabajo en equipos
-            multidisciplinarios.
+            datos y aplicaciones móviles, complementados con formación en
+            Desarrollo Frontend y React.js. Esta combinación de formación
+            académica y capacitación especializada me permite abordar proyectos
+            tecnológicos desde una perspectiva integral, contemplando tanto los
+            aspectos técnicos como funcionales y estratégicos.
           </p>
 
           <p className="text-lg">
-            Además, desarrollo proyectos freelance de desarrollo web y marketing
-            digital para pequeñas empresas y emprendimientos, participando en la
-            creación y mantenimiento de sitios web, la gestión de redes sociales
-            y la creación de contenido para fortalecer su presencia digital.
-          </p>
-
-          <p className="text-lg">
-            Me caracterizo por tener una fuerte orientación al análisis, la
-            comunicación y la resolución de problemas. Valoro el aprendizaje
-            continuo, las buenas prácticas y el trabajo colaborativo, buscando
-            siempre aportar soluciones que generen valor tanto para los usuarios
-            como para el negocio.
+            Me caracterizo por mi capacidad analítica, proactividad, autonomía,
+            adaptabilidad y orientación a la resolución de problemas. Valoro el
+            aprendizaje continuo, la innovación, las buenas prácticas y el
+            trabajo colaborativo, buscando asumir nuevos desafíos profesionales
+            y desarrollar soluciones tecnológicas que generen valor tanto para
+            los usuarios como para las organizaciones.
           </p>
         </div>
       </div>
