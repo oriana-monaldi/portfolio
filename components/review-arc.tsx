@@ -26,6 +26,7 @@ export function ReviewArc({ reviews }: { reviews: Review[] }) {
     const reduced = matchMedia(
       "(prefers-reduced-motion: reduce), (max-height: 520px)",
     );
+    let stacked = false;
     let position = 0;
     let target = 0;
     let frame = 0;
@@ -72,7 +73,7 @@ export function ReviewArc({ reviews }: { reviews: Review[] }) {
     }
 
     function sync() {
-      if (drag || reduced.matches) return;
+      if (drag || stacked) return;
       move(-root.getBoundingClientRect().top / step());
       clearTimeout(timer);
       timer = window.setTimeout(() => move(Math.round(target)), 150);
@@ -88,7 +89,7 @@ export function ReviewArc({ reviews }: { reviews: Review[] }) {
     }
 
     function down(e: PointerEvent) {
-      if (reduced.matches || !e.isPrimary || e.button !== 0) return;
+      if (stacked || !e.isPrimary || e.button !== 0) return;
       const card = (e.target as HTMLElement).closest("article");
       if (!card) return;
       clearTimeout(timer);
@@ -121,7 +122,7 @@ export function ReviewArc({ reviews }: { reviews: Review[] }) {
     }
 
     function key(e: KeyboardEvent) {
-      if (reduced.matches || e.altKey || e.metaKey || e.ctrlKey) return;
+      if (stacked || e.altKey || e.metaKey || e.ctrlKey) return;
       const current = Math.round(target);
       const keys: Record<string, number> = {
         ArrowLeft: current - 1,
@@ -140,7 +141,16 @@ export function ReviewArc({ reviews }: { reviews: Review[] }) {
       cancelAnimationFrame(frame);
       frame = 0;
       drag = undefined;
-      if (reduced.matches) {
+      // Measure in carousel layout so a wider viewport can restore it.
+      root.classList.add(styles.track);
+      const panel = deck.parentElement!;
+      const layout = getComputedStyle(panel);
+      const requiredHeight =
+        parseFloat(layout.paddingTop) + parseFloat(layout.rowGap) +
+        panel.firstElementChild!.clientHeight + deck.offsetHeight;
+      stacked = reduced.matches || requiredHeight > panel.clientHeight;
+      root.classList.toggle(styles.track, !stacked);
+      if (stacked) {
         cards.forEach((card) => {
           card.removeAttribute("style");
           card.removeAttribute("aria-hidden");
@@ -162,6 +172,7 @@ export function ReviewArc({ reviews }: { reviews: Review[] }) {
     window.addEventListener("scroll", sync, options);
     window.addEventListener("resize", reset, options);
     reduced.addEventListener("change", reset, options);
+    document.fonts.addEventListener("loadingdone", reset, options);
     deck.addEventListener("pointerdown", down, options);
     deck.addEventListener("pointermove", pull, options);
     deck.addEventListener("pointerup", release, options);
@@ -181,16 +192,6 @@ export function ReviewArc({ reviews }: { reviews: Review[] }) {
       style={{ "--steps": Math.max(0, last) } as React.CSSProperties}
     >
       <div className={styles.panel}>
-        <header className="text-center px-5">
-          {last > 0 && (
-            <p className={styles.hint} id="review-help">
-              Arrastrá las tarjetas o avanzá con el scroll
-              <span className="sr-only">
-                . También podés usar las teclas izquierda y derecha.
-              </span>
-            </p>
-          )}
-        </header>
         <div
           ref={stage}
           className={styles.stage}

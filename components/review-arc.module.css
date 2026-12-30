@@ -55,10 +55,8 @@
   .track article {
     grid-area: 1 / 1;
     width: min(74vw, 28rem);
-    height: min(25rem, 100svh - 18rem);
-    min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: thin;
+    min-height: min(25rem, 100svh - 18rem);
+    align-self: stretch;
   }
   .track article:not(:first-child) {
     visibility: hidden;
