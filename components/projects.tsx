@@ -1,6 +1,10 @@
-import { Card, CardContent } from "@/components/ui/card";
+"use client";
+import { SectionBackgroundText } from "./section-background-text";
+
+import { useLayoutEffect, useRef } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import styles from "./projects.module.css";
 
 interface Project {
   title: string;
@@ -15,7 +19,7 @@ const projects: Project[] = [
   {
     title: "Taller Altagama",
     description:
-      "Sitio web informativo desarrollado para un taller mecánico, diseñado para presentar sus servicios, horarios de atención, ubicación y datos de contacto mediante una interfaz clara, moderna y fácil de navegar, facilitando el acceso a la información para los clientes.",
+      "Sitio del taller mecánico con información sobre sus servicios, horarios de atención y ubicación, además de los datos de contacto para consultas.",
     image: "/desktop.png",
     tags: ["React", "Tailwind CSS"],
     github: "https://github.com/oriana-monaldi/Altagama",
@@ -24,7 +28,7 @@ const projects: Project[] = [
   {
     title: "Claudia Echavarry Estilista",
     description:
-      "Página web mobile first desarrollada para una estilista, diseñada para gestionar turnos, consultas y la agenda diaria mediante una interfaz clara, moderna y fácil de usar, permitiendo administrar clientes y organizar la información de forma eficiente.",
+      "Agenda digital para que la estilista organice los turnos del día, atienda consultas y administre los datos de sus clientes desde el celular.",
     image: "/claudiaOrgizer.jpeg",
     tags: ["React", "Next.js", "Firebase", "Tailwind CSS"],
     github: "https://github.com/oriana-monaldi/Claudia-Estilista",
@@ -33,7 +37,7 @@ const projects: Project[] = [
   {
     title: "ARQAP - Archivo de Registro y Catalogación Arqueológica Platense",
     description:
-      "Aplicación web mobile first desarrollada en equipo como Proyecto Final de carrera para la gestión del patrimonio arqueológico del Museo de Ciencias Naturales de La Plata. Permite registrar, organizar y localizar piezas mediante un mapa interactivo, ofreciendo una interfaz intuitiva y accesible desde dispositivos móviles y computadoras.",
+      "Catálogo digital del Museo de Ciencias Naturales de La Plata para registrar y clasificar piezas arqueológicas y ubicarlas en un mapa interactivo.",
     image: "/ARQAP.jpeg",
     tags: ["React Native", "Expo", "TypeScript", "Golang", "Docker", "Figma"],
     github: "https://github.com/ARQAP",
@@ -43,7 +47,7 @@ const projects: Project[] = [
   {
     title: "Altagama Organizer",
     description:
-      "Página web mobile first orientada a optimizar la organización interna del taller, incorporando perfiles diferenciados para administración y personal. Permite registrar vehículos con su información asociada y visualizar los trabajos asignados, contribuyendo a una gestión más eficiente y colaborativa de las tareas diarias dentro del servicio mecánico.",
+      "Sistema de gestión para el taller mecánico que registra vehículos y muestra los trabajos asignados según el perfil de cada integrante del equipo.",
     image: "/altagamaOrganizer.jpeg",
     tags: ["React", "Next.js", "Firebase", "Tailwind CSS"],
     github: "https://github.com/oriana-monaldi/Claudia-Estilista",
@@ -51,24 +55,24 @@ const projects: Project[] = [
   {
     title: "AmbulanciaYa",
     description:
-      "Sistema web desarrollado en equipo para la gestión integral de servicios de emergencia. Permite solicitar asistencia médica y administrar pacientes, paramédicos, choferes y ambulancias. Cuenta con perfiles diferenciados para optimizar la coordinación operativa y centralizar la administración del servicio.",
+      "Plataforma web de emergencias para solicitar asistencia médica y coordinar la atención de pacientes con paramédicos, choferes y ambulancias.",
     image: "/ambulanciaYa.png",
     tags: ["React", "Tailwind CSS", "Golang", "PostgreSQL"],
-    github: "#",
+    github: "https://github.com/oriana-monaldi/AmbulanciaYa",
     demo: "https://ambulancia-ya.vercel.app/",
   },
   {
     title: "LINSI-Track",
     description:
-      "Sistema web desarrollado para la gestión académica. Permite a los profesores crear trabajos prácticos y evaluaciones, mientras que los estudiantes pueden realizar entregas, consultar calificaciones y hacer un seguimiento de su rendimiento. Incorpora perfiles diferenciados para administradores, profesores y alumnos, además de autenticación segura y cálculo automático de promedios.",
+      "Los docentes crean trabajos y evaluaciones. Los estudiantes entregan sus tareas, consultan las notas y siguen su promedio, calculado automáticamente.",
     image: "/Linsi.jpeg",
     tags: ["Golang", "Gin", "GORM", "PostgreSQL", "Docker", "Node.js"],
-    github: "#",
+    github: "https://github.com/oriana-monaldi/LINSI",
   },
   {
     title: "Estelar",
     description:
-      "Página web informativa y educativa sobre el Sistema Solar. Permite explorar los planetas, visualizar una galería interactiva de imágenes y disfrutar de un juego temático del espacio, ofreciendo una experiencia dinámica, intuitiva y adaptable a distintos dispositivos.",
+      "Portal educativo sobre el sistema solar que combina información de los planetas con una galería interactiva y un juego de temática espacial.",
     image: "/estelar.jpeg",
     tags: ["React", "CSS", "JavaScript", "DOM Manipulation"],
     github: "#",
@@ -77,15 +81,15 @@ const projects: Project[] = [
   {
     title: "Hamster Habbits",
     description:
-      "Aplicación móvil desarrollada para la gestión de hábitos diarios. Permite crear, editar y eliminar actividades de forma sencilla, ayudando a los usuarios a organizar sus rutinas mediante una interfaz intuitiva. Incluye autenticación segura y una experiencia optimizada para dispositivos iOS y Android.",
+      "Aplicación para iOS y Android que organiza hábitos diarios. Cada usuario puede crear, editar o eliminar actividades de su rutina desde su cuenta.",
     image: "/hamster.jpeg",
     tags: ["React Native", "TypeScript", "Firebase", "Expo"],
-    github: "#",
+    github: "https://github.com/oriana-monaldi/Hamster-habits",
   },
   {
     title: "Heladera Interactiva Manos Libres",
     description:
-      "Proyecto de heladera inteligente desarrollado para optimizar la experiencia en la cocina mediante interacción por voz. Permite consultar los ingredientes disponibles y obtener recetas personalizadas según los alimentos detectados, incorporando información nutricional y una experiencia completamente manos libres.",
+      "Heladera inteligente que detecta alimentos y responde a consultas por voz sobre ingredientes, recetas personalizadas e información nutricional.",
     image: "/asistente.jpeg",
     tags: [
       "IoT",
@@ -94,12 +98,12 @@ const projects: Project[] = [
       "React",
       "Reconocimiento por Sensores",
     ],
-    github: "#",
+    github: "https://github.com/oriana-monaldi/Asistente_de_cocina",
   },
   {
     title: "Urufarr Fences",
     description:
-      "Sitio web corporativo desarrollado para Urufarr Fences, empresa de cercados ubicada en Evansville, Indiana. Cuenta con diseño responsive, navegación bilingüe (inglés/español), optimización SEO, galería de trabajos y secciones de servicios y contacto, brindando una experiencia rápida, moderna y enfocada en la generación de clientes potenciales.",
+      "Sitio en español e inglés para una empresa de cercados de Indiana. Incluye un catálogo de servicios, una galería de trabajos y datos de contacto.",
     image: "/urufarr.png",
     tags: [
       "React",
@@ -115,7 +119,7 @@ const projects: Project[] = [
   {
     title: "App TV",
     description:
-      "Sistema de gestión de televisores desarrollado para administrar clientes, equipos y planes de pago desde un panel centralizado. Incorpora autenticación segura mediante Firebase Authentication, perfiles diferenciados para administradores y usuarios, control de cuotas, seguimiento del estado de los dispositivos y una interfaz optimizada para dispositivos móviles.",
+      "Panel de gestión de televisores para administrar clientes y planes de pago, controlar cuotas y consultar el estado de cada equipo desde el celular.",
     image: "/appTv.png",
     tags: [
       "React",
@@ -129,7 +133,7 @@ const projects: Project[] = [
   {
     title: "Cortada Roo",
     description:
-      "Sistema de gestión de reservas desarrollado para administrar departamentos, huéspedes y disponibilidad desde un panel centralizado. Incluye un sitio de reservas online y un panel privado con dashboard, calendario de ocupación, alta manual de reservas, gestión completa del ciclo de cada estadía y modo vacaciones, con una interfaz optimizada para dispositivos móviles.",
+      "Portal de reservas de departamentos con un panel privado para gestionar huéspedes, consultar el calendario de ocupación y registrar estadías.",
     image: "/cotadaRoo.png",
     tags: [
       "React",
@@ -145,7 +149,7 @@ const projects: Project[] = [
   {
     title: "Iron Round",
     description:
-      "Sitio web desarrollado para un club de boxeo, con una identidad visual deportiva y una experiencia de navegación inmersiva. Incluye secciones de disciplinas, modalidades de entrenamiento, membresías y un formulario de consulta para clases. Cuenta con animaciones interactivas, transiciones dinámicas y un diseño completamente responsive, optimizado para computadoras, tablets y dispositivos móviles.",
+      "Sitio de un club de boxeo que presenta las disciplinas, las modalidades de entrenamiento y las membresías, con un formulario de consulta sobre clases.",
     image: "/iron.png",
     tags: [
       "React",
@@ -161,7 +165,7 @@ const projects: Project[] = [
   {
     title: "Poppi",
     description:
-      "Landing page conceptual inspirada en una marca de bebidas, desarrollada con una experiencia visual inmersiva. Incorpora animaciones de productos, transiciones vinculadas al scroll, efectos de profundidad y tipografía dinámica. Su diseño busca transmitir la identidad de la marca mediante una navegación interactiva, moderna y visualmente atractiva.",
+      "Página conceptual de una marca de bebidas que presenta sus productos con animaciones, tipografía dinámica y efectos de profundidad al desplazarse.",
     image: "/poppi.png",
     tags: [
       "React",
@@ -174,68 +178,207 @@ const projects: Project[] = [
     demo: "https://poppi-steel.vercel.app/",
     github: "https://github.com/oriana-monaldi/Poppi",
   },
+  {
+    title: "CreationWorks Studio LLC",
+    description:
+      "Sitio bilingüe de un estudio de tecnología que presenta sus servicios y proyectos con animaciones 3D y permite enviar consultas por WhatsApp.",
+    image: "/creation.png",
+    tags: [
+      "UI/UX Design",
+      "3D Animations",
+      "Web Animations",
+      "Responsive Design",
+      "Internationalization",
+      "WhatsApp Integration",
+    ],
+    demo: "https://creation-works-studio-llc.vercel.app/",
+    github: "https://github.com/oriana-monaldi/Creation-Works-Studio-LLC",
+  },
 ];
 
 export function Projects() {
+  const section = useRef<HTMLElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const root = section.current!;
+    const container = grid.current!;
+    const cards = Array.from(container.querySelectorAll("article"));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let distance = 0;
+    let previous = -1;
+    let origins: { x: number; y: number; angle: number; scale: number }[] = [];
+
+    function render() {
+      frame = 0;
+      if (!distance) return;
+      const progress = Math.min(
+        1,
+        Math.max(0, -root.getBoundingClientRect().top / distance),
+      );
+      if (progress === previous) return;
+      previous = progress;
+
+      cards.forEach((card, index) => {
+        const { x, y, angle, scale } = origins[index];
+        // The top of the stack opens first. Every pose depends only on scroll.
+        const delay = (index % 3) * 0.035 + (index / cards.length) * 0.12;
+        const t = Math.min(1, Math.max(0, (progress - delay) / (1 - delay)));
+        const folded = 1 - t * t * (3 - 2 * t);
+        const lift = Math.sin(t * Math.PI) * 36;
+        const zoom = 1 - folded * (1 - scale);
+        card.style.transform = folded
+          ? `translate3d(${x * folded}px, ${y * folded - lift}px, 0)
+             perspective(1100px) rotateX(${folded * 9}deg)
+             rotate(${angle * folded}deg) scale(${zoom})`
+          : "";
+      });
+    }
+
+    function measure() {
+      const stage = container.parentElement;
+      if (!stage) return;
+      distance = root.offsetHeight - stage.offsetHeight;
+      previous = -1;
+      if (reduced.matches || distance <= 0) {
+        distance = 0;
+        container.style.removeProperty("--backdrop-center");
+        cards.forEach((card) => card.style.removeProperty("transform"));
+        return;
+      }
+      const centerX = container.clientWidth / 2;
+      const centerY = Math.max(
+        120,
+        (window.innerHeight - container.offsetTop) / 2,
+      );
+      container.style.setProperty("--backdrop-center", centerY + "px");
+      const stackHeight = Math.min(
+        cards[0].offsetHeight * 0.78,
+        Math.max(320, centerY * 1.75),
+      );
+      origins = cards.map((card, i) => ({
+        x: centerX - card.offsetLeft - card.offsetWidth / 2,
+        y: centerY - card.offsetTop - card.offsetHeight / 2 + i * 2,
+        scale: Math.min(0.78, stackHeight / card.offsetHeight) - i * 0.005,
+        angle: i === 0 ? -2 : ((i * 7) % 17) - 8,
+      }));
+      render();
+    }
+
+    function schedule() {
+      if (!frame && distance) frame = requestAnimationFrame(render);
+    }
+
+    function reveal(event: FocusEvent) {
+      if (!distance || previous === 1 || !(event.target instanceof HTMLElement))
+        return;
+      if (!event.target.matches(":focus-visible")) return;
+      const card = event.target.closest("article");
+      if (!card) return;
+      window.scrollBy({
+        top: root.getBoundingClientRect().top + distance,
+        behavior: "instant",
+      });
+      render();
+      card.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    observer.observe(container);
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", measure);
+    reduced.addEventListener("change", measure);
+    container.addEventListener("focusin", reveal);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measure);
+      reduced.removeEventListener("change", measure);
+      container.removeEventListener("focusin", reveal);
+    };
+  }, []);
+
   return (
-    <section id="projects" className="py-24 px-6 bg-secondary/30">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance">
+    <section
+      ref={section}
+      id="projects"
+      aria-labelledby="projects-title"
+      className={`${styles.projects} bg-secondary/30`}
+    >
+      <div className={styles.stage}>
+        <h2
+          id="projects-title"
+          className="text-4xl md:text-5xl font-bold mb-4 text-balance"
+        >
           Proyectos Destacados
         </h2>
-        <p className="text-muted-foreground mb-12 text-lg">
+        <p className="text-muted-foreground mb-10 text-lg">
           Una selección de mis trabajos más recientes
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div
+          ref={grid}
+          className="relative isolate grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+        >
+          <SectionBackgroundText text="PROYECTOS" />
           {projects.map((project, index) => (
-            <Card
-              key={index}
-              className="group overflow-hidden p-0 border-border hover:shadow-xl transition-all duration-300"
+            <article
+              key={project.title}
+              style={{ zIndex: projects.length - index }}
+              className="relative flex flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm"
             >
-              <div className="relative w-full h-[320px] overflow-hidden">
-                <img
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
-                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-
-              <CardContent className="p-6">
+              <img
+                src={project.image}
+                alt={project.title}
+                decoding="async"
+                className="aspect-video w-full object-cover"
+              />
+              <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-xl font-semibold mb-2 text-balance">
                   {project.title}
                 </h3>
-
-                <p className="text-muted-foreground mb-4 leading-relaxed text-justify">
+                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
                   {project.description}
                 </p>
-
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag, tagIndex) => (
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {project.tags.map((tag) => (
                     <span
-                      key={tagIndex}
+                      key={tag}
                       className="text-xs px-3 py-1 rounded-full bg-secondary text-secondary-foreground"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-
-                {project.demo && (
-                  <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3 empty:hidden mt-auto">
+                  {project.demo && (
                     <Button size="sm" asChild>
                       <a
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <ExternalLink className="h-4 w-4 mr-2" />
-                        Demo
+                        <ExternalLink /> Ver sitio
                       </a>
                     </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+                  )}
+                  {project.github.startsWith("https://github.com/") && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Github /> GitHub
+                      </a>
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

@@ -1,4 +1,5 @@
 "use client"
+import { SectionBackgroundText } from "./section-background-text";
 
 import { Mail, Linkedin, Github, Send } from "lucide-react"
 
@@ -10,7 +11,8 @@ export function Contact() {
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance">Contactate conmigo </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
+        <div className="relative isolate grid md:grid-cols-3 gap-6 mb-12">
+          <SectionBackgroundText text="CONTACTO" className="max-md:row-start-3 [--backdrop-center:-0.75rem] md:[--backdrop-center:calc(100%_-_1rem)]" />
           <a
             href="mailto:orimonaldi@gmail.com"
             className="group relative overflow-hidden rounded-2xl bg-card border border-border p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1"

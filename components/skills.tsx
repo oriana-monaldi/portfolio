@@ -1,4 +1,5 @@
 "use client"
+import { SectionBackgroundText } from "./section-background-text";
 
 import { useState } from "react"
 import Image from "next/image"
@@ -86,7 +87,8 @@ export function Skills() {
           Tecnologías y herramientas que domino
         </p>
 
-        <div id="skills-view" className="scroll-mt-24">
+        <div id="skills-view" className="relative isolate scroll-mt-24">
+          <SectionBackgroundText text="TECNOLOGÍAS" />
           {expanded ? (
             <div className={styles.grid}>
               {categories.map(({ title, skills }) => (

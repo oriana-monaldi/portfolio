@@ -1,0 +1,32 @@
+.projects {
+  overflow: clip;
+  isolation: isolate;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 6rem 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    position: sticky;
+    top: 0;
+  }
+
+  /* Reserve scroll distance without changing the grid's natural height. */
+  .projects::after {
+    content: "";
+    display: block;
+    height: 95svh;
+  }
+}
+
+@media (max-width: 767px) {
+  .projects::after { height: 60svh; }
+  .stage { padding-inline: 1.25rem; }
+  .stage > p { margin-bottom: 1.5rem; }
+}

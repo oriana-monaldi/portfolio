@@ -1,0 +1,40 @@
+.layer {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--backdrop-center, 50%);
+  translate: 0 -50%;
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer span {
+  flex: none;
+  font-family: inherit;
+  font-size: clamp(60px, 10vw, 150px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px #d4779a;
+  opacity: .2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .layer span {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes drift {
+  from { transform: translateY(-.055em); }
+  to { transform: translateY(.055em); }
+}

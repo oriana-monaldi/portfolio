@@ -1,7 +1,9 @@
+import { SectionBackgroundText } from "./section-background-text";
 export function About() {
   return (
     <section id="about" className="min-h-screen flex items-center py-24 px-6">
-      <div className="max-w-6xl mx-auto">
+      <div className="relative isolate max-w-6xl mx-auto">
+        <SectionBackgroundText text="SOBRE MÍ" />
         <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance">
           Sobre mí
         </h2>

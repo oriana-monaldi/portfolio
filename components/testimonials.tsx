@@ -1,4 +1,5 @@
 "use client";
+import { SectionBackgroundText } from "./section-background-text";
 import type React from "react";
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
@@ -241,7 +242,8 @@ export function Testimonials() {
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto">
+        <div className="relative isolate max-w-6xl mx-auto">
+          <SectionBackgroundText text="RESEÑAS" />
           {testimonials.length > 0 ? (
             <>
               {/* Desktop: marquee */}
