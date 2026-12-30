@@ -142,6 +142,38 @@ const projects: Project[] = [
     demo: "https://www.temporarioscortadaro.com/",
     github: "https://github.com/oriana-monaldi/CortadaRoo",
   },
+  {
+    title: "Iron Round",
+    description:
+      "Sitio web desarrollado para un club de boxeo, con una identidad visual deportiva y una experiencia de navegación inmersiva. Incluye secciones de disciplinas, modalidades de entrenamiento, membresías y un formulario de consulta para clases. Cuenta con animaciones interactivas, transiciones dinámicas y un diseño completamente responsive, optimizado para computadoras, tablets y dispositivos móviles.",
+    image: "/iron.png",
+    tags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "Responsive Design",
+      "Resend",
+    ],
+    demo: "https://ironround.vercel.app/",
+    github: "https://github.com/oriana-monaldi/Iron-Round",
+  },
+  {
+    title: "Poppi",
+    description:
+      "Landing page conceptual inspirada en una marca de bebidas, desarrollada con una experiencia visual inmersiva. Incorpora animaciones de productos, transiciones vinculadas al scroll, efectos de profundidad y tipografía dinámica. Su diseño busca transmitir la identidad de la marca mediante una navegación interactiva, moderna y visualmente atractiva.",
+    image: "/poppi.png",
+    tags: [
+      "React",
+      "Vite",
+      "UI/UX Design",
+      "Web Animations",
+      "Scroll Animations",
+      "Responsive Design",
+    ],
+    demo: "https://poppi-steel.vercel.app/",
+    github: "https://github.com/oriana-monaldi/Poppi",
+  },
 ];
 
 export function Projects() {
