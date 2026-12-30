@@ -1,8 +1,7 @@
 "use client";
-import { SectionBackgroundText } from "./section-background-text";
+import { ReviewArc } from "./review-arc"
 import type React from "react";
 import { useState, useEffect } from "react";
-import { db } from "@/lib/firebase";
 import {
   collection,
   addDoc,
@@ -43,6 +42,7 @@ export function Testimonials() {
   const loadTestimonials = async () => {
     try {
       console.log("🔍 Cargando reseñas...");
+      const { db } = await import("@/lib/firebase");
       const q = query(collection(db, "testimonials"), orderBy("date", "desc"));
       const querySnapshot = await getDocs(q);
       console.log("📦 Documentos encontrados:", querySnapshot.size);
@@ -79,6 +79,7 @@ export function Testimonials() {
     console.log("Datos:", { name, project, rating, comment });
 
     try {
+      const { db } = await import("@/lib/firebase");
       const docRef = await addDoc(collection(db, "testimonials"), {
         name,
         project,
@@ -211,121 +212,14 @@ export function Testimonials() {
             width: 0%;
           }
         }
-        @keyframes scroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-        .animate-scroll {
-          animation: scroll 30s linear infinite;
-        }
-        .animate-scroll:hover {
-          animation-play-state: paused;
-        }
       `}</style>
 
       <section
         id="testimonials"
-        className="py-24 px-6 from-background to-secondary/20"
+        className="pb-24 bg-gradient-to-b from-background via-accent/10 to-background"
       >
-        <div className="max-w-6xl mx-auto">
-          <div className=" mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance">
-              Reseña de Clientes{" "}
-            </h2>
-            <p className="text-muted-foreground mb-12 text-lg">
-              Lo que dicen las personas sobre mi trabajo
-            </p>
-          </div>
-        </div>
-
-        <div className="relative isolate max-w-6xl mx-auto">
-          <SectionBackgroundText text="RESEÑAS" />
-          {testimonials.length > 0 ? (
-            <>
-              {/* Desktop: marquee */}
-              <div className="hidden md:block relative overflow-hidden mb-12">
-                <div className="flex animate-scroll gap-6">
-                  {[...testimonials, ...testimonials].map(
-                    (testimonial, index) => (
-                      <div
-                        key={`${testimonial.id}-${index}`}
-                        className="flex-shrink-0 w-[350px] bg-card rounded-2xl p-6 shadow-sm border border-border hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-                      >
-                        <div className="flex items-center gap-1 mb-3">
-                          {[...Array(5)].map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`w-4 h-4 ${
-                                i < testimonial.rating
-                                  ? "fill-accent text-accent"
-                                  : "text-muted-foreground/30"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <p className="text-foreground mb-4 text-pretty leading-relaxed">
-                          "{testimonial.comment}"
-                        </p>
-                        <div className="border-t border-border/50 pt-4">
-                          <p className="font-semibold text-foreground">
-                            {testimonial.name}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            {testimonial.project}
-                          </p>
-                        </div>
-                      </div>
-                    )
-                  )}
-                </div>
-              </div>
-
-              {/* Mobile: stacked, full-width cards for better readability */}
-              <div className="md:hidden mb-12 space-y-4">
-                {testimonials.map((testimonial) => (
-                  <div
-                    key={testimonial.id}
-                    className="w-full bg-card rounded-2xl p-6 shadow-sm border border-border"
-                  >
-                    <div className="flex items-center gap-2 mb-3">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-4 h-4 ${
-                            i < testimonial.rating
-                              ? "fill-accent text-accent"
-                              : "text-muted-foreground/30"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                    <p className="text-foreground mb-4 text-base leading-7">
-                      "{testimonial.comment}"
-                    </p>
-                    <div className="border-t border-border/50 pt-4">
-                      <p className="font-semibold text-foreground">
-                        {testimonial.name}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {testimonial.project}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          ) : (
-            <div className="text-center mb-12 py-8">
-              <p className="text-muted-foreground">
-                Sé el primero en dejar una reseña
-              </p>
-            </div>
-          )}
-
+        <ReviewArc reviews={testimonials} />
+        <div className="max-w-6xl mx-auto px-6">
           {!showForm ? (
             <div className="text-center">
               <button
