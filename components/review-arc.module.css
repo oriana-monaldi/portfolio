@@ -20,7 +20,7 @@
   outline-offset: -4px;
 }
 .stage article {
-  width: min(80vw, 28rem);
+  width: min(88vw, 36rem);
   min-height: 19rem;
   overflow-wrap: anywhere;
   box-shadow: 0 18px 48px -16px rgb(116 51 78 / 18%), 0 3px 10px rgb(116 51 78 / 4%);
@@ -54,8 +54,8 @@
   }
   .track article {
     grid-area: 1 / 1;
-    width: min(74vw, 28rem);
-    min-height: min(25rem, 100svh - 18rem);
+    width: min(86vw, 36rem);
+    min-height: min(29rem, 100svh - 14rem);
     align-self: stretch;
   }
   .track article:not(:first-child) {
